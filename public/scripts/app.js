@@ -928,6 +928,28 @@ function cauldronApp() {
       this.toast('Refero style selected', `${style.siteName} set as design reference.`);
     },
 
+    handleSystemTabKeydown(event) {
+      const tabs = ['local', 'community'];
+      const currentIndex = Math.max(0, tabs.indexOf(this.systemPanelTab));
+      let nextIndex = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = (currentIndex + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      }
+      if (nextIndex === null) return;
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      this.systemPanelTab = nextTab;
+      this.$nextTick(() => {
+        document.getElementById(`system-tab-${nextTab}`)?.focus?.();
+      });
+    },
+
     clearReferoSearch() {
       this.referoQuery = '';
       this.referoResults = [];

@@ -253,4 +253,52 @@ assert.doesNotMatch(
   'public/styles/app.css should use --text-faint token instead of low-contrast #72727d'
 );
 
+assert.match(html, /id="system-tab-local"/, 'Local reference tab should have stable ID');
+assert.match(html, /id="system-tab-community"/, 'Community reference tab should have stable ID');
+assert.match(
+  html,
+  /aria-controls="system-panel-local"/,
+  'Local reference tab should associate with local tabpanel'
+);
+assert.match(
+  html,
+  /aria-controls="system-panel-community"/,
+  'Community reference tab should associate with community tabpanel'
+);
+assert.match(
+  html,
+  /:tabindex="systemPanelTab === 'local' \? 0 : -1"/,
+  'Design reference tabs should use roving tabindex'
+);
+assert.match(
+  html,
+  /id="system-panel-local"[\s\S]*?role="tabpanel"[\s\S]*?aria-labelledby="system-tab-local"/,
+  'Local reference panel should expose tabpanel role and aria-labelledby'
+);
+assert.match(
+  html,
+  /id="system-panel-community"[\s\S]*?role="tabpanel"[\s\S]*?aria-labelledby="system-tab-community"/,
+  'Community reference panel should expose tabpanel role and aria-labelledby'
+);
+assert.match(
+  html,
+  /aria-label="Close notification"[\s\S]*?>\s*Close\s*<\/button>/,
+  'Toast dismiss button should preserve visible Close text in its accessible name'
+);
+assert.match(
+  appJs,
+  /handleSystemTabKeydown\(event\)/,
+  'Design reference tab keyboard navigation handler should exist in app.js'
+);
+assert.match(
+  appCss,
+  /@media\s*\(pointer:\s*coarse\)[\s\S]*?min-height:\s*var\(--control-min\)/,
+  'Coarse pointer media query should enforce 44px minimum control hitboxes'
+);
+assert.match(
+  appCss,
+  /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.pipeline-tab\[aria-pressed='true'\]/,
+  'Forced-colors mode should highlight active tab and pipeline controls'
+);
+
 console.log('Frontend static smoke tests passed');

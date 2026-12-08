@@ -1534,6 +1534,16 @@ select:focus {
     border: 1px solid ButtonText;
   }
 
+  .stage-tab[aria-current='step'],
+  .panel-tabs .active,
+  .preview-tabs .active,
+  .settings-tabs .active,
+  .pipeline-tab[aria-pressed='true'] {
+    border: 2px solid Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
@@ -1542,6 +1552,39 @@ select:focus {
   [tabindex]:focus-visible {
     outline: 3px solid Highlight;
     outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .button-row.compact .btn,
+  .preview-tabs .btn,
+  .panel-tabs .btn,
+  .menu-item,
+  .pipeline-tab,
+  .pipeline-summary .summary-link,
+  .toast-close,
+  select,
+  input:not([type='checkbox']),
+  .route-select,
+  .route-input {
+    min-height: var(--control-min);
+  }
+
+  .menu-item,
+  .pipeline-tab,
+  .toast-close {
+    min-width: var(--control-min);
+  }
+
+  .agent-check {
+    min-height: var(--control-min);
+    padding: 10px 12px;
+  }
+
+  .agent-check input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
   }
 }
 
