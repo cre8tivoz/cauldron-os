@@ -1487,6 +1487,63 @@ select:focus {
   opacity: 0.6;
 }
 
+.pipeline-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(134, 239, 172, 0.06);
+  border-bottom: 1px solid rgba(134, 239, 172, 0.15);
+  font-size: 11px;
+  font-family: var(--font-code);
+  flex-shrink: 0;
+}
+.pipeline-summary .summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--purple-400);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.pipeline-summary .summary-link:hover,
+.pipeline-summary .summary-link:focus-visible {
+  color: var(--text-subtle);
+}
+.pipeline-tabs {
+  display: flex;
+  gap: 4px;
+}
+.pipeline-tab {
+  min-height: 30px;
+  min-width: 44px;
+  padding: 4px 12px;
+  font-size: 11px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.pipeline-tab.active {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: var(--border-purple);
+  color: var(--purple-400);
+}
+.pipeline-tab:not(.active) {
+  color: var(--text-faint);
+}
+.pipeline-tab:not(.active):hover {
+  color: var(--text-subtle);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1532,6 +1589,17 @@ select:focus {
   select,
   textarea {
     border: 1px solid ButtonText;
+  }
+
+  .stage-tab[aria-current='step'],
+  .panel-tabs .active,
+  .preview-tabs .active,
+  .settings-tabs .active,
+  .pipeline-tab.active,
+  .pipeline-tab[aria-pressed='true'] {
+    border: 2px solid Highlight;
+    background: Highlight;
+    color: HighlightText;
   }
 
   button:focus-visible,
@@ -1860,4 +1928,37 @@ select:focus {
 }
 .agent-check input:disabled + span {
   opacity: 0.5;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .button-row.compact .btn,
+  .preview-tabs .btn,
+  .panel-tabs .btn,
+  .menu-item,
+  .pipeline-tab,
+  .pipeline-summary .summary-link,
+  .toast-close,
+  select,
+  input:not([type='checkbox']),
+  .route-select,
+  .route-input {
+    min-height: var(--control-min);
+  }
+
+  .menu-item,
+  .pipeline-tab,
+  .toast-close {
+    min-width: var(--control-min);
+  }
+
+  .agent-check {
+    min-height: var(--control-min);
+    padding: 10px 12px;
+  }
+
+  .agent-check input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+  }
 }
