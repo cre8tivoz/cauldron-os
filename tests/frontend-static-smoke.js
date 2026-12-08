@@ -295,6 +295,16 @@ assert.match(
   /@media\s*\(pointer:\s*coarse\)[\s\S]*?min-height:\s*var\(--control-min\)/,
   'Coarse pointer media query should enforce 44px minimum control hitboxes'
 );
+assert.ok(
+  appCss.indexOf('.agent-check input[type=') < appCss.indexOf('@media (pointer: coarse)'),
+  'Coarse pointer rules must appear after base .agent-check rules in app.css'
+);
+assert.ok(
+  appCss.indexOf('.pipeline-tab {') !== -1 &&
+    appCss.indexOf('.pipeline-tab {') < appCss.indexOf('@media (pointer: coarse)') &&
+    !html.includes('.pipeline-tab {'),
+  'Pipeline tab base rules should live in app.css ahead of coarse-pointer and forced-colors overrides'
+);
 assert.match(
   appCss,
   /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.pipeline-tab\[aria-pressed='true'\]/,

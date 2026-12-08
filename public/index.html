@@ -64,33 +64,6 @@
           opacity: 1;
         }
       }
-      .pipeline-summary {
-        display: flex;
-        align-items: center;
-        gap: var(--space-3);
-        padding: var(--space-2) var(--space-4);
-        background: rgba(134, 239, 172, 0.06);
-        border-bottom: 1px solid rgba(134, 239, 172, 0.15);
-        font-size: 11px;
-        font-family: var(--font-code);
-        flex-shrink: 0;
-      }
-      .pipeline-summary .summary-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 26px;
-        background: transparent;
-        border: none;
-        padding: 2px 6px;
-        font: inherit;
-        color: var(--purple-400);
-        cursor: pointer;
-        text-decoration: underline;
-      }
-      .pipeline-summary .summary-link:hover,
-      .pipeline-summary .summary-link:focus-visible {
-        color: var(--text-subtle);
-      }
       .pipeline-progress {
         display: grid;
         gap: var(--space-2);
@@ -118,35 +91,6 @@
         border-radius: inherit;
         background: linear-gradient(90deg, var(--acid-500), var(--purple-400));
         transition: width 260ms var(--ease-out);
-      }
-      .pipeline-tabs {
-        display: flex;
-        gap: 4px;
-      }
-      .pipeline-tab {
-        min-height: 30px;
-        min-width: 44px;
-        padding: 4px 12px;
-        font-size: 11px;
-        border-radius: 2px;
-        cursor: pointer;
-        transition: all 0.15s;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-weight: 600;
-        border: 1px solid transparent;
-        background: transparent;
-      }
-      .pipeline-tab.active {
-        background: rgba(167, 139, 250, 0.15);
-        border-color: var(--border-purple);
-        color: var(--purple-400);
-      }
-      .pipeline-tab:not(.active) {
-        color: var(--text-faint);
-      }
-      .pipeline-tab:not(.active):hover {
-        color: var(--text-subtle);
       }
       .stage-model-label {
         display: block;
